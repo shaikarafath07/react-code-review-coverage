@@ -1,4 +1,3 @@
-// File: src/components/About.tsx
 import React, { useMemo, useState } from "react";
 
 export default function About() {
@@ -75,12 +74,13 @@ export default function About() {
         <input
           type="text"
           value={projects.join(", ")}
-          onChange={(e) => setProjects(
-            e.target.value
+          onChange={(e) => {
+            const newProjects = e.target.value
               .split(",")
               .map((s) => parseInt(s.trim(), 10))
-              .filter((n) => !isNaN(n) && isFinite(n))
-          )}
+              .filter((n) => !isNaN(n) && isFinite(n));
+            setProjects(newProjects);
+          }}
           onBlur={(e) => parseProjectInput(e.target.value)}
           className="border p-2 mt-1 w-full"
           data-testid="projects-input"
@@ -111,6 +111,7 @@ export default function About() {
 
       <div className="mt-4 text-sm text-gray-600">
         <p>Note: calculations are deterministic and intentionally complex for coverage tests.</p>
+        <p>Test Code</p>
       </div>
     </div>
   );
